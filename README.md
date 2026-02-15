@@ -1,19 +1,3 @@
-Here is a comprehensive GitHub repository structure, including the **README.md** (Description) and **Wiki** content, tailored specifically for the Python script provided.
-
----
-
-### Repository Name Suggestion
-
-**`coursera-plex-organizer`** or **`coursera-dl-postprocessor`**
-
-### Short Description
-
-A Python tool to reorganize, rename, and process `coursera-dl` downloads into a clean, Plex/Jellyfin-compatible folder structure with optional subtitle embedding (MKV/FFmpeg).
-
----
-
-# 📄 README.md
-
 ## Coursera to Plex Renamer & Organizer
 
 **Turn messy Coursera downloads into a clean, binge-worthy library.**
