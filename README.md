@@ -12,7 +12,7 @@ This script processes course materials downloaded via `coursera-dl`. It restruct
 
 
 * **Asset Management:** Moves non-video files (PDFs, ZIPs, source code) into a dedicated `Assets/` subfolder per episode group, keeping your library view clean.
-* **Windows Friendly:** Automatically truncates filenames that exceed the Windows 260-character limit while preserving the file extension.
+* **Cross-platform safe names:** Truncates over-long filenames in the middle (preserving the extension) while respecting the 255-**byte** per-file limit (so accented/CJK titles don't overflow) and the Windows 260-character full-path limit.
 * **Tree Preview:** Shows a visual "Dry Run" of the file structure before any changes are made.
 
 ### 🚀 Prerequisites
@@ -28,7 +28,7 @@ This script processes course materials downloaded via `coursera-dl`. It restruct
 3. **Configuration (Optional):** Open the script and edit the `MANUAL TOOL PATHS` section if `ffmpeg` or `mkvmerge` are not in your system PATH.
 
 ```python
-# Inside the script:
+# Inside the script (leave blank to auto-detect via PATH):
 MKVMERGE_PATH = r"C:\Program Files\MKVToolNix\mkvmerge.exe"
 FFMPEG_PATH = r"C:\ffmpeg\bin\ffmpeg.exe"
 
@@ -39,7 +39,7 @@ FFMPEG_PATH = r"C:\ffmpeg\bin\ffmpeg.exe"
 Run the script via terminal/command prompt:
 
 ```bash
-python coursera-dl-plex-renamer_v3.py
+python coursera-dl-plex-renamer.py
 
 ```
 
@@ -117,6 +117,6 @@ Ensure you are pasting the full absolute path. On Windows, you can Shift+Right C
 
 ### Filename too long?
 
-Windows has a 260-character path limit. The script uses a helper function `truncate_middle` to shorten filenames like:
+Windows has a 260-character path limit; filesystems also cap each name component at 255 bytes. The script uses a helper function `fit_filename` to shorten names in the middle while keeping the extension, e.g.:
 `S01E05 - Very Long Title That Goes On...End of Title.mp4`.
-It also uses the `\\?\` prefix for Windows paths to attempt to bypass this limit during file operations.
+The budget is computed from the **destination** path (not a fixed length) and measured in bytes, so deeply-nested folders and accented/CJK titles are handled correctly. It also uses the `\\?\` prefix for Windows paths (including mux operations) to bypass the limit during file/copy/mux operations.
